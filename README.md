@@ -92,12 +92,35 @@ docker stop test-ross && docker rm test-ross
 ```
 
 
-## 2. 版本管理
+## 3. 版本管理
 
 两个镜像的版本在`version.conf`文件中定义，`build-image-step1.sh`、`build-image-step2.sh`、`test-image.sh`脚本均会读取这个文件，根据其中定义的变量来确定镜像版本号。
 其中`BASE_TAG`变量定义了`ross-builder-base`镜像的版本号，`ROSS_TAG`变量定义了`ross-builder`镜像的版本号。
 
 
-## 3. 继续编译网络仿真模型
+## 4. Debug镜像
+
+为了支持后续对模型的debug，我们还编写了 `Dockerfile.valgrind` 和 `Dockerfile.valgrind.base` 两个文件，用于构建一个带有valgrind的镜像。
+Valgrind是一个用于检测C/C++程序内存错误和内存泄漏的工具。
+
+`Dockerfile.valgrind.base`是基础镜像，额外包含`gdb`，valgrind依赖gdb来运行。
+`Dockerfile.valgrind`是带有valgrind的镜像，基于基础镜像`Dockerfile.valgrind.base`，额外包含valgrind。
+
+与前文类似，先运行下述命令构建基础镜像：
+```bash
+./build-image-step1-valgrind.sh
+```
+
+再运行下述命令构建带有valgrind的镜像：
+```bash
+./build-image-step2-valgrind.sh
+```
+
+其中`version.conf`文件中的`BASE_TAG_VALGRIND`和`ROSS_TAG_VALGRIND`分别定义了基础镜像和带有valgrind的镜像的版本号。
+
+注意在后续开发时，如果改动了镜像版本号，注意二次确认`./build-image-step1-valgrind.sh`和`./build-image-step2-valgrind.sh`的文件内容中的镜像版本号是否正确。
+
+
+## 4. 继续编译网络仿真模型
 
 构建并测试`ross-builder`镜像后，可以在这个镜像基础上，结合此前提供的网络仿真模型代码，构建网络仿真模型的镜像，此处不再赘述。
