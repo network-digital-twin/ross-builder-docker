@@ -124,3 +124,17 @@ Valgrind是一个用于检测C/C++程序内存错误和内存泄漏的工具。
 ## 4. 继续编译网络仿真模型
 
 构建并测试`ross-builder`镜像后，可以在这个镜像基础上，结合此前提供的网络仿真模型代码，构建网络仿真模型的镜像，此处不再赘述。
+
+## 5. 依赖的 ROSS 源码（git submodule）
+
+本仓库通过 git submodule 引用 ROSS 源码（`ROSS/`，指向 https://github.com/asia-lab-sustech/ROSS.git 的 v8.0.0，即 `ROSS-org/ROSS` v8.0.0 的镜像）。克隆时请使用：
+
+```bash
+git clone --recursive https://github.com/network-digital-twin/ross-builder-docker.git
+```
+
+若已克隆但子模块目录为空，执行：
+
+```bash
+git submodule update --init --recursive
+```
